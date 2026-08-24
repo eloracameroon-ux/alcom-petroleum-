@@ -711,7 +711,7 @@ async function doLogin(){
   try{
     await signInWithEmailAndPassword(auth, email, pass);
   }catch(e){
-    showLoginError("Identifiants incorrects. Vérifiez votre e-mail et mot de passe.");
+    showLoginError("Erreur (" + (e.code||"inconnue") + ") : " + e.message);
   }finally{
     btn.disabled = false; btn.textContent = "Se connecter";
   }
@@ -722,7 +722,18 @@ function showLoginError(msg){
 
 $("#hamburger").addEventListener("click", ()=> $("#sidebar").classList.toggle("open"));
 
+// Affiche toute erreur JS non prévue directement à l'écran (utile sur mobile, sans console)
+window.addEventListener("error", e=>{
+  $("#boot").style.display="none";
+  toast("Erreur technique : " + (e.message||"inconnue"), true);
+});
+window.addEventListener("unhandledrejection", e=>{
+  $("#boot").style.display="none";
+  toast("Erreur : " + (e.reason?.message || e.reason || "inconnue"), true);
+});
+
 onAuthStateChanged(auth, async (user) => {
+  try{
   clearListeners();
   if(user){
     STATE.user = user;
@@ -752,6 +763,11 @@ onAuthStateChanged(auth, async (user) => {
     $("#loginEmail").value=""; $("#loginPassword").value="";
   }
   $("#boot").style.display = "none";
+  }catch(e){
+    $("#boot").style.display = "none";
+    toast("Erreur au chargement : " + e.message, true);
+    console.error(e);
+  }
 });
 
 function clearListeners(){
