@@ -30,7 +30,7 @@ const auth = getAuth(app);
 // experimentalAutoDetectLongPolling corrige l'erreur "client is offline" fréquente
 // sur Safari iOS / réseaux mobiles (LTE, Private Relay) qui bloquent le WebChannel par défaut.
 const db = initializeFirestore(app, {
-  experimentalAutoDetectLongPolling: true,
+  experimentalForceLongPolling: true,
   useFetchStreams: false
 });
 // Seconde instance Firebase, utilisée uniquement pour créer des comptes utilisateurs
