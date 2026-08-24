@@ -1,5 +1,5 @@
-const CACHE = "alcom-pilotage-v1";
-const ASSETS = ["./index.html", "./app.js", "./manifest.json", "./assets/logo.jpeg"];
+const CACHE = "alcom-pilotage-v2";
+const ASSETS = ["./index.html", "./app.js?v=2", "./manifest.json", "./assets/logo.jpeg"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));

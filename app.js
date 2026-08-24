@@ -22,7 +22,7 @@ const firebaseConfig = {
   projectId: "alcom-petroleum-4518f",
   storageBucket: "alcom-petroleum-4518f.firebasestorage.app",
   messagingSenderId: "14449422064",
-  appId: "1:14449422064:web:fb6177c92b6ad8f0d45c35"
+  appId: "1:14449422064:web:047f368f57eb1b8ad45c35"
 };
 
 const app = initializeApp(firebaseConfig);
