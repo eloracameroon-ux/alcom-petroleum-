@@ -7,7 +7,7 @@ import {
   createUserWithEmailAndPassword
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {
-  getFirestore, collection, doc, getDoc, getDocs, addDoc, updateDoc, deleteDoc,
+  initializeFirestore, collection, doc, getDoc, getDocs, addDoc, updateDoc, deleteDoc,
   onSnapshot, query, orderBy, where, serverTimestamp, setDoc
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -27,7 +27,12 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-const db = getFirestore(app);
+// experimentalAutoDetectLongPolling corrige l'erreur "client is offline" fréquente
+// sur Safari iOS / réseaux mobiles (LTE, Private Relay) qui bloquent le WebChannel par défaut.
+const db = initializeFirestore(app, {
+  experimentalAutoDetectLongPolling: true,
+  useFetchStreams: false
+});
 // Seconde instance Firebase, utilisée uniquement pour créer des comptes utilisateurs
 // sans déconnecter l'administrateur en cours (technique standard Firebase multi-app).
 const secondaryApp = initializeApp(firebaseConfig, "secondary");
